@@ -1,5 +1,5 @@
 ---
-model: claude-opus-4-7
+model: claude-opus-4-6
 tools: [Read, Grep, Glob, Bash]
 description: "评估Agent — 审核执行Agent产出并输出评估报告，无写入权限"
 ---

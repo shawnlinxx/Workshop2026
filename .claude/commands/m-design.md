@@ -10,10 +10,10 @@ requires_version: "v1.0"
 ### Step 0：路径验证
 
 ```
-□ 检测项目根目录（包含 doc/.claude/ 和 doc/.opencode/ 的目录）
+□ 检测项目根目录（包含 .claude/ 和 .opencode/ 的目录）
 □ 确认所有文件查找都在项目根目录内
 □ 禁止访问系统配置目录（C:\Users\*、~/.config/ 等）
-□ 读取工作流规则：./doc/.claude/docs/workflow/WORKFLOW-RULES.md
+□ 读取工作流规则：./.claude/docs/workflow/WORKFLOW-RULES.md
 ```
 
 如果任何检查失败，输出错误代码并停止执行：
@@ -87,12 +87,12 @@ requires_version: "v1.0"
 
    - 读取变更目录下的 `proposal.md` 全文
    - **从 proposal.md 的 Front Matter 中提取 `spec_path`**，用于定位 rule.md
-   - 读取项目架构信息：`./doc/.claude/CLAUDE.md` 中的架构模式和编码规范
+   - 读取项目架构信息：`./.claude/CLAUDE.md` 中的架构模式和编码规范
    - **【必读】读取技术规格文档**（优先，减少 token 消耗）：
      - 根据 proposal 中涉及的系统模块，读取 `doc/spec/19-技术文档/客户端/` 下对应的详细子文档
      - 探索现有代码（仅当技术文档信息不足时，作为补充参考）
-   - 读取设计文档模板：`./doc/.claude/docs/input/template/04-设计文档模板.md`
-   - **【必读】读取测试用例模板**：`./doc/.claude/docs/input/template/09-TestCases 测试用例模板.md`
+   - 读取设计文档模板：`./.claude/docs/input/template/04-设计文档模板.md`
+   - **【必读】读取测试用例模板**：`./.claude/docs/input/template/09-TestCases 测试用例模板.md`
      - 全文读取 21 个测试分类的检查清单
      - 识别该功能需要特殊考虑的测试场景（如边界条件、网络异常、数据持久化、概率测试等）
      - 将测试相关的风险点纳入设计决策，在 design.md 第 8.4 节"测试覆盖策略"中填写
@@ -111,7 +111,7 @@ requires_version: "v1.0"
    - 确保设计方案不违反已知的禁区
 
    **创建 rule.md**（如不存在）：
-   - 使用模板 `./doc/.claude/docs/input/template/10-rule模板.md` 创建空的 rule.md
+   - 使用模板 `./.claude/docs/input/template/10-rule模板.md` 创建空的 rule.md
    - 输出："✅ 已在 `<功能子目录>/` 下创建 rule.md 模板"
 
 4.6. **读取 AI 经验规则（Feedback Loop 沉淀）**

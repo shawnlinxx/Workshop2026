@@ -10,10 +10,10 @@ requires_version: "v2.0"
 ### Step 0：路径验证
 
 ```
-□ 检测项目根目录（包含 doc/.claude/ 和 doc/.opencode/ 的目录）
+□ 检测项目根目录（包含 .claude/ 和 .opencode/ 的目录）
 □ 确认所有文件查找都在项目根目录内
 □ 禁止访问系统配置目录（C:\Users\*、~/.config/ 等）
-□ 读取工作流规则：./doc/.claude/docs/workflow/WORKFLOW-RULES.md
+□ 读取工作流规则：./.claude/docs/workflow/WORKFLOW-RULES.md
 ```
 
 如果任何检查失败，输出错误代码并停止执行：
@@ -163,7 +163,7 @@ requires_version: "v2.0"
 
    **如果选择"自动创建 rule.md"**：
    - 检查父目录是否存在，不存在则创建
-   - 使用模板：`./doc/.claude/docs/input/template/10-rule模板.md`
+   - 使用模板：`./.claude/docs/input/template/10-rule模板.md`
    - 创建初始内容，填充第3章（禁区/坑点）表格
    - 其他章节保留占位符
 - 创建成功后继续执行第7.5步

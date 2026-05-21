@@ -11,7 +11,7 @@ user-invocable: true
 ### Step 0：路径验证
 
 ```
-□ 检测项目根目录（包含 doc/.claude/ 和 doc/.opencode/ 的目录）
+□ 检测项目根目录（包含 .claude/ 和 .opencode/ 的目录）
 □ 确认所有文件查找都在项目根目录内
 □ 禁止访问系统配置目录（C:\Users\*、~/.config/ 等）
 ```

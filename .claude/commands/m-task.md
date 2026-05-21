@@ -10,10 +10,10 @@ requires_version: "v1.0"
 ### Step 0：路径验证
 
 ```
-□ 检测项目根目录（包含 doc/.claude/ 和 doc/.opencode/ 的目录）
+□ 检测项目根目录（包含 .claude/ 和 .opencode/ 的目录）
 □ 确认所有文件查找都在项目根目录内
 □ 禁止访问系统配置目录（C:\Users\*、~/.config/ 等）
-□ 读取工作流规则：./doc/.claude/docs/workflow/WORKFLOW-RULES.md
+□ 读取工作流规则：./.claude/docs/workflow/WORKFLOW-RULES.md
 ```
 
 如果任何检查失败，输出错误代码并停止执行：
@@ -92,19 +92,19 @@ requires_version: "v1.0"
    - 读取变更目录下的 `proposal.md` 获取需求背景
    - 读取变更目录下的 `design.md` 获取技术方案
    - **从 proposal.md 的 Front Matter 中提取 `spec_path`**，用于定位 rule.md
-   - 读取项目架构信息：`./doc/.claude/CLAUDE.md`
-   - 读取任务清单模板：`./doc/.claude/docs/input/template/08-Task任务清单模板.md`
-   - 读取测试用例通用模板：`./doc/.claude/docs/input/template/09-TestCases测试用例模板.md`
+   - 读取项目架构信息：`./.claude/CLAUDE.md`
+   - 读取任务清单模板：`./.claude/docs/input/template/08-Task任务清单模板.md`
+   - 读取测试用例通用模板：`./.claude/docs/input/template/09-TestCases测试用例模板.md`
    - **根据 proposal.md 和 design.md 的功能描述，识别功能大类，额外读取对应子模板**（子模板补充该大类特有测试点，与通用模板叠加使用）：
 
      | 功能大类 | 识别关键词 | 子模板路径 |
      |---------|-----------|-----------|
-     | 战斗技能类 | 技能、buff、控制、伤害、治疗、仇恨、PVP、跪地、状态效果、属性、怪物AI | `./doc/.claude/docs/input/template/test-cases-sub/01-战斗技能类.md` |
-     | 关卡副本类 | 副本、地宫、深渊、HCE、阵营战、据点、关卡、世界地图、分线、迷雾 | `./doc/.claude/docs/input/template/test-cases-sub/02-关卡副本类.md` |
-     | 经济交易类 | 交易行、黑市、面对面交易、采集、制造、保险、掉落、拾取、虹吸 | `./doc/.claude/docs/input/template/test-cases-sub/03-经济交易类.md` |
-     | 角色成长类 | 背包、装备、天赋罗盘、重铸、附魔、铭刻、分解、专精、生涯 | `./doc/.claude/docs/input/template/test-cases-sub/04-角色成长类.md` |
-     | 社交系统类 | 组队、公会、好友、任务、活动、排行榜、招募、仇人 | `./doc/.claude/docs/input/template/test-cases-sub/05-社交系统类.md` |
-     | UI基础类 | 登录、创角、Launcher、新手引导、聊天、HUD、系统设置、登出、邮箱、VIP、头像 | `./doc/.claude/docs/input/template/test-cases-sub/06-UI基础类.md` |
+     | 战斗技能类 | 技能、buff、控制、伤害、治疗、仇恨、PVP、跪地、状态效果、属性、怪物AI | `./.claude/docs/input/template/test-cases-sub/01-战斗技能类.md` |
+     | 关卡副本类 | 副本、地宫、深渊、HCE、阵营战、据点、关卡、世界地图、分线、迷雾 | `./.claude/docs/input/template/test-cases-sub/02-关卡副本类.md` |
+     | 经济交易类 | 交易行、黑市、面对面交易、采集、制造、保险、掉落、拾取、虹吸 | `./.claude/docs/input/template/test-cases-sub/03-经济交易类.md` |
+     | 角色成长类 | 背包、装备、天赋罗盘、重铸、附魔、铭刻、分解、专精、生涯 | `./.claude/docs/input/template/test-cases-sub/04-角色成长类.md` |
+     | 社交系统类 | 组队、公会、好友、任务、活动、排行榜、招募、仇人 | `./.claude/docs/input/template/test-cases-sub/05-社交系统类.md` |
+     | UI基础类 | 登录、创角、Launcher、新手引导、聊天、HUD、系统设置、登出、邮箱、VIP、头像 | `./.claude/docs/input/template/test-cases-sub/06-UI基础类.md` |
 
      - 若功能横跨多个大类，读取所有相关子模板
      - 若无法判断大类，默认不读取子模板，仅使用通用模板

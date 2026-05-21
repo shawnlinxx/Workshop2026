@@ -10,10 +10,10 @@ requires_version: "v1.0"
 ### Step 0：路径验证
 
 ```
-□ 检测项目根目录（包含 doc/.claude/ 和 doc/.opencode/ 的目录）
+□ 检测项目根目录（包含 .claude/ 和 .opencode/ 的目录）
 □ 确认所有文件查找都在项目根目录内
 □ 禁止访问系统配置目录（C:\Users\*、~/.config/ 等）
-□ 读取工作流规则：./doc/.claude/docs/workflow/WORKFLOW-RULES.md
+□ 读取工作流规则：./.claude/docs/workflow/WORKFLOW-RULES.md
 ```
 
 如果任何检查失败，输出错误代码并停止执行：
@@ -79,12 +79,12 @@ QA bug 分析文档目录位于 `./doc/spec/20-QA/bug分析/`。
 
 | 功能关键词 | 子模板 | 路径 |
 |-----------|--------|------|
-| 技能、buff、控制、伤害、仇恨、PVP、跪地、状态效果、属性 | 01-战斗技能类 | `./doc/.claude/docs/input/template/test-cases-sub/01-战斗技能类.md` |
-| 副本、地宫、深渊、阵营战、据点、关卡、采集物刷新、场景切换 | 02-关卡副本类 | `./doc/.claude/docs/input/template/test-cases-sub/02-关卡副本类.md` |
-| 交易行、黑市、保险、掉落、采集、制造、跨进程估价、经济 | 03-经济交易类 | `./doc/.claude/docs/input/template/test-cases-sub/03-经济交易类.md` |
-| 背包、装备、天赋罗盘、重铸、附魔、铭刻、分解 | 04-角色成长类 | `./doc/.claude/docs/input/template/test-cases-sub/04-角色成长类.md` |
-| 组队、公会、好友、任务、活动、AOI、排行榜 | 05-社交系统类 | `./doc/.claude/docs/input/template/test-cases-sub/05-社交系统类.md` |
-| 登录、登出、Launcher、新手引导、聊天、HUD、系统设置、VIP | 06-UI基础类 | `./doc/.claude/docs/input/template/test-cases-sub/06-UI基础类.md` |
+| 技能、buff、控制、伤害、仇恨、PVP、跪地、状态效果、属性 | 01-战斗技能类 | `./.claude/docs/input/template/test-cases-sub/01-战斗技能类.md` |
+| 副本、地宫、深渊、阵营战、据点、关卡、采集物刷新、场景切换 | 02-关卡副本类 | `./.claude/docs/input/template/test-cases-sub/02-关卡副本类.md` |
+| 交易行、黑市、保险、掉落、采集、制造、跨进程估价、经济 | 03-经济交易类 | `./.claude/docs/input/template/test-cases-sub/03-经济交易类.md` |
+| 背包、装备、天赋罗盘、重铸、附魔、铭刻、分解 | 04-角色成长类 | `./.claude/docs/input/template/test-cases-sub/04-角色成长类.md` |
+| 组队、公会、好友、任务、活动、AOI、排行榜 | 05-社交系统类 | `./.claude/docs/input/template/test-cases-sub/05-社交系统类.md` |
+| 登录、登出、Launcher、新手引导、聊天、HUD、系统设置、VIP | 06-UI基础类 | `./.claude/docs/input/template/test-cases-sub/06-UI基础类.md` |
 
 再进一步确定写入**哪个章节**（如 SC1、E3 等），选择与 bug 功能语义最相关的章节。
 
@@ -94,7 +94,7 @@ QA bug 分析文档目录位于 `./doc/spec/20-QA/bug分析/`。
 - 该测试规律在不同功能模块中普遍适用（如"往返状态路径"）
 - 该规律对应的缺失类型在通用模板"常见用例缺失类型"表中尚未出现
 
-写入位置：`./doc/.claude/docs/input/template/09-TestCases测试用例模板.md` → 常见用例缺失类型表
+写入位置：`./.claude/docs/input/template/09-TestCases测试用例模板.md` → 常见用例缺失类型表
 
 ---
 

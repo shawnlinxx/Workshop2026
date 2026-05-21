@@ -13,7 +13,7 @@ $ARGUMENTS
 **第零步：路径推断（必须在执行脚本前完成）**
 
 1. **项目根** `<ROOT>` = 当前工作目录（包含 `.claude/` 的目录），用绝对路径
-2. **脚本目录** `<SCRIPTS>` = `<ROOT>/doc/.claude/skills/m-psd-to-prefab/scripts/`
+2. **脚本目录** `<SCRIPTS>` = `<ROOT>/.claude/skills/m-psd-to-prefab/scripts/`
 3. **Unity 工程目录** `<UNITY>` = `<ROOT>/project/` 下包含 `Assets/` 的子目录，自动检测（如 `MGameClient`），用绝对路径
 4. 所有路径参数（`--psd`、`--project`、`--export`、`--config`）必须用**绝对路径**传递，禁止使用相对路径
 

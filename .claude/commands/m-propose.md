@@ -10,10 +10,10 @@ requires_version: "v1.0"
 ### Step 0：路径验证
 
 ```
-□ 检测项目根目录（包含 doc/.claude/ 和 doc/.opencode/ 的目录）
+□ 检测项目根目录（包含 .claude/ 和 .opencode/ 的目录）
 □ 确认所有文件查找都在项目根目录内
 □ 禁止访问系统配置目录（C:\Users\*、~/.config/ 等）
-□ 读取工作流规则：./doc/.claude/docs/workflow/WORKFLOW-RULES.md
+□ 读取工作流规则：./.claude/docs/workflow/WORKFLOW-RULES.md
 ```
 
 如果任何检查失败，输出错误代码并停止执行：
@@ -63,7 +63,7 @@ requires_version: "v1.0"
    - 读取用户提供的策划文档（如有）
    - 读取项目架构信息（CLAUDE.md 中的系统层说明）
    - 探索相关的现有代码（Manager、Facade、配置表等模式）
-   - 读取 Proposal 模板：`./doc/.claude/docs/input/template/07-Proposal模板.md`
+   - 读取 Proposal 模板：`./.claude/docs/input/template/07-Proposal模板.md`
 
 3.5. **读取或创建 rule.md（开发经验文档）**
 
@@ -78,7 +78,7 @@ requires_version: "v1.0"
    - 避免历史上已知的错误再次出现
 
    **创建 rule.md**（如不存在）：
-   - 使用模板 `./doc/.claude/docs/input/template/10-rule模板.md` 创建空的 rule.md
+   - 使用模板 `./.claude/docs/input/template/10-rule模板.md` 创建空的 rule.md
    - 输出："✅ 已在 `<功能子目录>/` 下创建 rule.md 模板"
 
 3.6. **读取 AI 经验规则（Feedback Loop 沉淀）**

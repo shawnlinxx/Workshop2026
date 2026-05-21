@@ -8,7 +8,7 @@
 ## 目录结构
 
 ```
-doc/.claude/skills/m-psd-to-prefab/
+.claude/skills/m-psd-to-prefab/
 ├── SKILL.md          ← 本文件（流程说明）
 └── scripts/
     ├── parse_psd.js      ← 解析 PSD 文件结构

@@ -23,9 +23,10 @@
 
 ```
 .claude/commands/   — AI 命令（/m-* 系列）
+.claude/docs/       — 工作流规则、模板、专家知识库
 .claude/hooks/      — 文件锁脚本
 .claude/rules/      — AI 经验积累（ai-lessons.md）
-doc/.claude/        — 工作流规则和模板
+.claude/skills/     — 可复用技能包（PSD/Prefab 等）
 doc/spec/           — 所有功能规格文档
 production/         — AI 质量指标
 ```
@@ -94,6 +95,6 @@ production/         — AI 质量指标
 
 执行 `/m-*` 命令时，根据涉及模块读取对应专家文档：
 
-- 战斗/技能/Buff → `doc/.claude/docs/experts/battle-expert.md`
-- 网络/协议/同步 → `doc/.claude/docs/experts/network-expert.md`
-- UI/界面/交互 → `doc/.claude/docs/experts/ui-expert.md`
+- 战斗/技能/Buff → `.claude/docs/experts/battle-expert.md`
+- 网络/协议/同步 → `.claude/docs/experts/network-expert.md`
+- UI/界面/交互 → `.claude/docs/experts/ui-expert.md`

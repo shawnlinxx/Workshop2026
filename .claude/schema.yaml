@@ -8,7 +8,7 @@ project:
   spec_dir: "doc/spec/"               # 策划文档根目录
   changes_dir: "changes/"             # 变更子目录名
   archive_dir: "archive/"             # 归档子目录名
-  doc_claude_dir: "doc/.claude/"      # 文档工作流配置目录
+  doc_claude_dir: ".claude/"           # 文档工作流配置目录
 
 tech_stack:
   engine: "[适配占位符:引擎]"           # 如 "Unity 2022.3"
@@ -113,7 +113,7 @@ naming:
 documents:
   proposal:
     filename: "proposal.md"
-    template: "doc/.claude/docs/input/template/07-Proposal模板.md"
+    template: ".claude/docs/input/template/07-Proposal模板.md"
     required_sections:
       - { id: background, name: "背景与动机" }
       - { id: goals, name: "功能目标（核心/次要/不做）" }
@@ -128,7 +128,7 @@ documents:
 
   design:
     filename: "design.md"
-    template: "doc/.claude/docs/input/template/04-设计文档模板.md"
+    template: ".claude/docs/input/template/04-设计文档模板.md"
     requires: "proposal.approved"
     required_sections:
       - { id: overview, name: "设计概述" }
@@ -145,7 +145,7 @@ documents:
 
   tasks:
     filename: "tasks.md"
-    template: "doc/.claude/docs/input/template/08-Task任务清单模板.md"
+    template: ".claude/docs/input/template/08-Task任务清单模板.md"
     requires: "design.approved"
     required_sections:
       - { id: overview, name: "任务总览" }
@@ -158,7 +158,7 @@ documents:
 
   test_cases:
     filename: "test-cases.md"
-    template: "doc/.claude/docs/input/template/09-TestCases测试用例模板.md"
+    template: ".claude/docs/input/template/09-TestCases测试用例模板.md"
     requires: "design.approved"
     required_sections:
       - { id: functional, name: "功能测试用例" }
@@ -169,7 +169,7 @@ documents:
 
   code_review:
     filename: "code-review.md"
-    template: "doc/.claude/docs/input/template/06-代码审查表单.md"
+    template: ".claude/docs/input/template/06-代码审查表单.md"
     requires: "tasks.approved"
     required_sections:
       - { id: naming_check, name: "命名规范检查" }
@@ -182,7 +182,7 @@ documents:
 
   rule:
     filename: "rule.md"
-    template: "doc/.claude/docs/input/template/10-rule模板.md"
+    template: ".claude/docs/input/template/10-rule模板.md"
     required_sections:
       - { id: must_read, name: "必读清单" }
       - { id: code_paths, name: "常用代码路径" }
@@ -244,7 +244,7 @@ init_mapping:
   - schema_field: "layers"
     target_files:
       - { path: "CLAUDE.md", section: "系统层架构", replace_table: true }
-      - { path: "doc/.claude/docs/input/template/07-Proposal模板.md", section: "系统影响分析", replace_table: true }
+      - { path: ".claude/docs/input/template/07-Proposal模板.md", section: "系统影响分析", replace_table: true }
 
   - schema_field: "naming.config_table_prefix"
     target_files:
@@ -252,4 +252,4 @@ init_mapping:
 
   - schema_field: "task_categories"
     target_files:
-      - { path: "doc/.claude/docs/input/template/08-Task任务清单模板.md", section: "任务总览", replace_table: true }
+      - { path: ".claude/docs/input/template/08-Task任务清单模板.md", section: "任务总览", replace_table: true }

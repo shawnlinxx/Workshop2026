@@ -172,7 +172,7 @@ Hooks 无执行权限 → `chmod +x` 自动修复。
 - schema.yaml: ✅ 已回写
 
 ### 待办事项
-- [ ] 建立专家知识库（doc/.claude/docs/experts/）
+- [ ] 建立专家知识库（.claude/docs/experts/）
 - [ ] 首次 /m-propose 时会自动创建 rule.md
 - [ ] 安装 MCP 服务器（可选，settings.json 中配置）
 
