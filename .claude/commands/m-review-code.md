@@ -184,8 +184,6 @@ requires_version: "v1.0"
 
 ## 项目适配
 
-### SA 项目（Unity C#）
-
 特别关注：
 - `BattleManager/` 下的战斗逻辑
 - `ProtoBuf/Processors/` 下的网络回调
