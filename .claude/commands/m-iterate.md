@@ -140,7 +140,7 @@ Write("{report_dir}/summary.md", 收敛总结)
 ### 模式一：执行新任务（默认）
 
 ```
-/m-iterate 实现 ArenaModule 的匹配逻辑
+/m-iterate 实现 EnemyTank 的 AI 状态机逻辑
 ```
 
 流程：

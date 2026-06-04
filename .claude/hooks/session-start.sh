@@ -7,7 +7,7 @@ set -euo pipefail
 PROJECT_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 
 echo "═══════════════════════════════════════════════════"
-echo "  OpenSpec Workshop — 会话启动"
+echo "  BattleCity OpenSpec — 会话启动"
 echo "═══════════════════════════════════════════════════"
 
 # 显示待审核变更数量

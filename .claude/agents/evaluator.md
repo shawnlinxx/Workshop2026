@@ -18,12 +18,12 @@ description: "评估Agent — 审核执行Agent产出并输出评估报告，无
 
 #### 维度一：代码质量（权重2.0）
 
-- 异步安全：await 后空值检查、回调参数验证
-- 生命周期清理：OnDestroy/Dispose 清理订阅
-- 内存泄漏：事件订阅配对、静态引用
+- 事件订阅配对：EventManager.addSubscriber 必须有对应 removeSubscriber
+- Sprite 生命周期：destroy/destroyHook 配对，destroyHook 中清理自定义资源
+- 内存泄漏：EventManager 未解绑、全局变量残留引用、闭包持有大对象
+- Factory 对象管理：创建后正确注册到 SpriteContainer，销毁路径完整
+- Canvas context 状态：save()/restore() 配对，无状态泄漏
 - CLAUDE.md 规范遵从
-
-> [适配占位符] 在此处添加项目特有检查项
 
 #### 维度二：文档完整性（权重1.5）
 
@@ -31,11 +31,11 @@ description: "评估Agent — 审核执行Agent产出并输出评估报告，无
 
 #### 维度三：规格符合性（权重1.0）
 
-命名约定、禁忌模式、AI代码标注完整性
+命名约定（构造函数 PascalCase、方法 camelCase）、禁忌模式、AI代码标注完整性
 
 #### 维度四：性能考量（权重1.0）
 
-热路径优化、内存申请频率、重复计算
+update/draw 循环无 new 对象、Canvas drawImage 无重复调用、碰撞检测范围合理
 
 ### Step 3：评分计算
 

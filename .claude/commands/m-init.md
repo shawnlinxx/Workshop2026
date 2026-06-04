@@ -53,10 +53,10 @@ requires_version: "v1.0"
 
 | schema 字段 | 问题 |
 |------------|------|
-| `tech_stack.engine` | "引擎版本？（如 Unity 2022.3）" |
+| `tech_stack.engine` | "引擎版本？（如 HTML5 Canvas 2D）" |
 | `tech_stack.server_language` | "服务端语言？（如 Go / Java / 无独立服务端）" |
-| `tech_stack.config_tool` | "配置表工具？（如 Luban / FlatBuffers）" |
-| `tech_stack.ui_framework` | "UI 框架？（如 PureMVC / Yoka / UGUI）" |
+| `tech_stack.config_tool` | "配置表工具？（如 Stages.js 序列化字符串）" |
+| `tech_stack.ui_framework` | "UI 框架？（如 HTML + CSS + jQuery）" |
 
 ### 第 3 组：系统层
 

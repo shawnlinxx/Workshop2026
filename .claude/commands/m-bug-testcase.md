@@ -79,12 +79,12 @@ QA bug 分析文档目录位于 `./doc/spec/20-QA/bug分析/`。
 
 | 功能关键词 | 子模板 | 路径 |
 |-----------|--------|------|
-| 技能、buff、控制、伤害、仇恨、PVP、跪地、状态效果、属性 | 01-战斗技能类 | `./.claude/docs/input/template/test-cases-sub/01-战斗技能类.md` |
-| 副本、地宫、深渊、阵营战、据点、关卡、采集物刷新、场景切换 | 02-关卡副本类 | `./.claude/docs/input/template/test-cases-sub/02-关卡副本类.md` |
-| 交易行、黑市、保险、掉落、采集、制造、跨进程估价、经济 | 03-经济交易类 | `./.claude/docs/input/template/test-cases-sub/03-经济交易类.md` |
-| 背包、装备、天赋罗盘、重铸、附魔、铭刻、分解 | 04-角色成长类 | `./.claude/docs/input/template/test-cases-sub/04-角色成长类.md` |
-| 组队、公会、好友、任务、活动、AOI、排行榜 | 05-社交系统类 | `./.claude/docs/input/template/test-cases-sub/05-社交系统类.md` |
-| 登录、登出、Launcher、新手引导、聊天、HUD、系统设置、VIP | 06-UI基础类 | `./.claude/docs/input/template/test-cases-sub/06-UI基础类.md` |
+| 技能、buff、控制、伤害、仇恨、PVP、跪地、状态效果、属性 | 01-精灵实体类 | `./.claude/docs/input/template/test-cases-sub/01-精灵实体类.md` |
+| 副本、地宫、深渊、阵营战、据点、关卡、采集物刷新、场景切换 | 02-AI控制类 | `./.claude/docs/input/template/test-cases-sub/02-AI控制类.md` |
+| 交易行、黑市、保险、掉落、采集、制造、跨进程估价、经济 | 03-场景流程类 | `./.claude/docs/input/template/test-cases-sub/03-场景流程类.md` |
+| 背包、装备、天赋罗盘、重铸、附魔、铭刻、分解 | 04-渲染音效类 | `./.claude/docs/input/template/test-cases-sub/04-渲染音效类.md` |
+| 组队、公会、好友、任务、活动、AOI、排行榜 | 05-关卡地图类 | `./.claude/docs/input/template/test-cases-sub/05-关卡地图类.md` |
+| 登录、登出、Launcher、新手引导、聊天、HUD、系统设置、VIP | 06-碰撞物理类 | `./.claude/docs/input/template/test-cases-sub/06-碰撞物理类.md` |
 
 再进一步确定写入**哪个章节**（如 SC1、E3 等），选择与 bug 功能语义最相关的章节。
 

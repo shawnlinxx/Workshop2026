@@ -1,5 +1,7 @@
 # SKILL：PSD ↔ Prefab 转换
 
+> ⚠️ **N/A** — 本技能为 Unity 专用（PSD↔Prefab 转换），BattleCity 项目（Canvas 游戏）不适用。
+
 > 本 skill 由 `/m-psd-to-prefab` 和 `/m-prefab-to-psd` 两个命令使用。
 > 脚本位于 `scripts/` 目录，需根据实际 Unity 工程结构实现。
 

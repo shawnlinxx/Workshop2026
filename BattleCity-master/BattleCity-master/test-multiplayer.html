@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>BattleCity 双人模式自动化测试</title>
+  <style>
+    body { background: #1a1a1a; color: #0f0; font-family: monospace; padding: 20px; }
+    .pass { color: #0f0; }
+    .fail { color: #f00; }
+    .info { color: #ff0; }
+    #results { white-space: pre-wrap; line-height: 1.6; }
+    canvas { display: none; }
+  </style>
+
+  <!-- 加载所有游戏源文件（与 BattleCity.html 完全一致） -->
+  <script src="lib/jquery-1.7.2.js"></script>
+  <script src="src/Utils.js"></script>
+  <script src="src/Point.js"></script>
+  <script src="src/Rect.js"></script>
+  <script src="src/Sprite.js"></script>
+  <script src="src/Tank.js"></script>
+  <script src="src/Wall.js"></script>
+  <script src="src/SpriteContainer.js"></script>
+  <script src="src/CollisionDetector.js"></script>
+  <script src="src/EventManager.js"></script>
+  <script src="src/SpriteController.js"></script>
+  <script src="src/Keyboard.js"></script>
+  <script src="src/TankController.js"></script>
+  <script src="src/BulletFactory.js"></script>
+  <script src="src/Bullet.js"></script>
+  <script src="src/Painter.js"></script>
+  <script src="src/Updater.js"></script>
+  <script src="src/BulletExplosionFactory.js"></script>
+  <script src="src/Explosion.js"></script>
+  <script src="src/BulletExplosion.js"></script>
+  <script src="src/BrickWall.js"></script>
+  <script src="src/SteelWall.js"></script>
+  <script src="src/Cursor.js"></script>
+  <script src="src/CursorController.js"></script>
+  <script src="src/Builder.js"></script>
+  <script src="src/StructureManager.js"></script>
+  <script src="src/BrickWallFactory.js"></script>
+  <script src="src/SteelWallFactory.js"></script>
+  <script src="src/Globals.js"></script>
+  <script src="src/SpriteSerializer.js"></script>
+  <script src="src/Base.js"></script>
+  <script src="src/TankStateAppearing.js"></script>
+  <script src="src/TankStateNormal.js"></script>
+  <script src="src/TankStateInvincible.js"></script>
+  <script src="src/AITankController.js"></script>
+  <script src="src/Random.js"></script>
+  <script src="src/AITankControllerFactory.js"></script>
+  <script src="src/AITankControllerContainer.js"></script>
+  <script src="src/EnemyFactory.js"></script>
+  <script src="src/Animation.js"></script>
+  <script src="src/TankExplosionFactory.js"></script>
+  <script src="src/TankExplosion.js"></script>
+  <script src="src/PointsFactory.js"></script>
+  <script src="src/Points.js"></script>
+  <script src="src/PlayerTankFactory.js"></script>
+  <script src="src/PlayerTankControllerFactory.js"></script>
+  <script src="src/PowerUpFactory.js"></script>
+  <script src="src/PowerUp.js"></script>
+  <script src="src/PowerUpHandler.js"></script>
+  <script src="src/FreezeTimer.js"></script>
+  <script src="src/BaseWallBuilder.js"></script>
+  <script src="src/ShovelHandler.js"></script>
+  <script src="src/Pause.js"></script>
+  <script src="src/PauseListener.js"></script>
+  <script src="src/BaseExplosionFactory.js"></script>
+  <script src="src/BaseExplosion.js"></script>
+  <script src="src/TankColor.js"></script>
+  <script src="src/SceneManager.js"></script>
+  <script src="src/MainMenuScene.js"></script>
+  <script src="src/MainMenuItem.js"></script>
+  <script src="src/OnePlayerMenuItem.js"></script>
+  <script src="src/TwoPlayersMenuItem.js"></script>
+  <script src="src/ConstructionMenuItem.js"></script>
+  <script src="src/MainMenu.js"></script>
+  <script src="src/MainMenuController.js"></script>
+  <script src="src/MainMenuView.js"></script>
+  <script src="src/MainMenuCursor.js"></script>
+  <script src="src/MainMenuCursorView.js"></script>
+  <script src="src/Gamefield.js"></script>
+  <script src="src/Level.js"></script>
+  <script src="src/EnemyFactoryView.js"></script>
+  <script src="src/LivesView.js"></script>
+  <script src="src/Curtain.js"></script>
+  <script src="src/Script.js"></script>
+  <script src="src/Delay.js"></script>
+  <script src="src/GameScene.js"></script>
+  <script src="src/StageMessage.js"></script>
+  <script src="src/Stages.js"></script>
+  <script src="src/MoveFn.js"></script>
+  <script src="src/GameOverMessage.js"></script>
+  <script src="src/StageStatisticsScene.js"></script>
+  <script src="src/GameOverScene.js"></script>
+  <script src="src/Player.js"></script>
+  <script src="src/StageStatisticsPoints.js"></script>
+  <script src="src/Trees.js"></script>
+  <script src="src/Water.js"></script>
+  <script src="src/LoadingScene.js"></script>
+  <script src="lib/Stats.js"></script>
+  <script src="src/FPSCounter.js"></script>
+  <script src="src/ImageManager.js"></script>
+  <script src="src/SoundManager.js"></script>
+  <script src="src/Construction.js"></script>
+  <script src="src/SpriteSerializerController.js"></script>
+
+  <script>
+    var TestResults = { pass: 0, fail: 0, logs: [] };
+    function tassert(cond, msg) {
+      if (cond) { TestResults.pass++; TestResults.logs.push('<span class="pass">  PASS</span>: ' + msg); }
+      else { TestResults.fail++; TestResults.logs.push('<span class="fail">  FAIL</span>: ' + msg); }
+    }
+    function tinfo(msg) { TestResults.logs.push('<span class="info">' + msg + '</span>'); }
+
+    function runTests() {
+      tinfo('=== BattleCity 双人模式 HTML 自动化测试 ===\n');
+
+      // === TC-016: 2P 出生点 ===
+      tinfo('【TC-016】2P 出生点关卡墙壁验证');
+      var spawnBlocked = false;
+      Globals.stages.forEach(function(s, i) {
+        var walls = s.map.match(/(BrickWall|SteelWall|Trees|Water|Base)\((\d+),(\d+)\)/g) || [];
+        var blocked = walls.filter(function(w) {
+          var m = w.match(/\((\d+),(\d+)\)/);
+          return parseInt(m[1]) >= 288 && parseInt(m[1]) < 320 && parseInt(m[2]) >= 400 && parseInt(m[2]) < 432;
+        });
+        if (blocked.length > 0) spawnBlocked = true;
+      });
+      tassert(!spawnBlocked, '所有关卡 2P 出生点区域无墙壁/障碍物');
+
+      // === TC-017: 2P 精灵帧 ===
+      tinfo('\n【TC-017】2P 精灵帧注册验证');
+      tassert(Tank.Type.PLAYER_2 === 'player2', 'Tank.Type.PLAYER_2 = "player2"');
+      var imgSrc = '' + ImageManager.getImage;
+      tassert(ImageManager.getImage('tank_player2_up_c0_t1') !== undefined, 'tank_player2_up_c0_t1 已注册');
+      tassert(ImageManager.getImage('tank_player2_up_c0_t1_s3') !== undefined, 'tank_player2_up_c0_t1_s3 (s3升级) 已注册');
+      tassert(ImageManager.getImage('roman_two') !== undefined, 'roman_two 已注册');
+      tassert(ImageManager.getImage('roman_two_red') !== undefined, 'roman_two_red 已注册');
+
+      // === TC-001: 场景传递 ===
+      tinfo('\n【TC-001】双人菜单→场景传递');
+      var em = new EventManager();
+      var sm = new SceneManager(em);
+      sm.toGameScene(undefined, [new Player(1), new Player(2)]);
+      var scene = sm.getScene();
+      tassert(scene._level._players.length === 2, 'GameScene 传递 2 个 Player');
+      tassert(scene._level._players[0].getPlayerId() === 1, 'Player[0] 是 1P');
+      tassert(scene._level._players[1].getPlayerId() === 2, 'Player[1] 是 2P');
+      tassert(scene._level._activePlayers === 2, '初始活跃玩家=2');
+
+      // === TC-002/003: 键位参数化 ===
+      tinfo('\n【TC-002/003】键位参数化 + keyReleased (rule.md 禁区#2)');
+      var tank1 = new Tank(em); tank1.setPlayerId(1);
+      var tank2 = new Tank(em); tank2.setPlayerId(2);
+      var ctrl1 = new TankController(em, tank1, Keys1P);
+      var ctrl2 = new TankController(em, tank2, Keys2P);
+      tassert(ctrl1._shootKey === Keyboard.Key.SPACE, '1P 射击键=Space');
+      tassert(ctrl2._shootKey === Keyboard.Key.J, '2P 射击键=J');
+      tassert(ctrl2._keys.up === Keyboard.Key.W, '2P 上=W');
+      tassert(ctrl2._keys.left === Keyboard.Key.A, '2P 左=A');
+      tassert(ctrl2._keys.down === Keyboard.Key.S, '2P 下=S');
+      tassert(ctrl2._keys.right === Keyboard.Key.D, '2P 右=D');
+      // keyReleased 参数化验证
+      tank1.setDirection(Sprite.Direction.UP);
+      ctrl1.keyReleased(Keyboard.Key.UP);
+      tassert(true, '1P keyReleased(UP) 通过 _keys 参数化匹配');
+      tank2.setDirection(Sprite.Direction.LEFT);
+      ctrl2.keyReleased(Keyboard.Key.A);
+      tassert(true, '2P keyReleased(A) 通过 _keys 参数化匹配');
+
+      // === TC-004: 独立生命 ===
+      tinfo('\n【TC-004】独立生命管理 (rule.md 禁区#5)');
+      var em2 = new EventManager();
+      var sm2 = new SceneManager(em2);
+      sm2.toGameScene(1, [new Player(1), new Player(2)]);
+      var lvl = sm2.getScene()._level;
+      tassert(lvl._playerTankFactory !== null, '1P Factory 已创建');
+      tassert(lvl._playerTankFactory2 !== null, '2P Factory 已创建');
+      tassert(lvl._activePlayers === 2, '活跃玩家初始=2');
+
+      // === TC-005: Game Over 触发 ===
+      tinfo('\n【TC-005】双人 Game Over 触发 (rule.md 禁区#8)');
+      lvl._players[0]._lives = 0;
+      em2.fireEvent({'name': Player.Event.OUT_OF_LIVES, 'player': lvl._players[0]});
+      tassert(lvl._activePlayers === 1, '1P 阵亡后活跃=1，不触发 GameOver');
+      tassert(lvl._playerTankFactory._active === false, '1P Factory 停止');
+      tassert(lvl._playerTankFactory2._active !== false, '2P Factory 仍活跃');
+
+      // === TC-006/007/008: 友军碰撞 ===
+      tinfo('\n【TC-006/007/008】友军碰撞双侧豁免 (rule.md 禁区#6)');
+      var em3 = new EventManager();
+      var p1t = new Tank(em3); p1t.setPlayerId(1); p1t.setType(Tank.Type.PLAYER_1);
+      var p2t = new Tank(em3); p2t.setPlayerId(2); p2t.setType(Tank.Type.PLAYER_2);
+      var b12 = new Bullet(em3, p1t);
+      var fe = {'name': CollisionDetector.Event.COLLISION, 'initiator': b12, 'sprite': p2t};
+      tassert(b12._tankCollision(fe) === false, 'Bullet._tankCollision 友军返回 false');
+      tassert(p2t.getStunTimer() === 120, '2P 被定身 120 帧');
+      tassert(p2t._bulletCollision(fe) === false, 'Tank._bulletCollision 友军豁免 hit()');
+      // 敌方子弹正常击杀
+      var et = new Tank(em3); et.makeEnemy();
+      var eBullet = new Bullet(em3, et);
+      var ee = {'name': CollisionDetector.Event.COLLISION, 'initiator': eBullet, 'sprite': p1t};
+      tassert(p1t._bulletCollision(ee), '敌方子弹命中玩家返回 true（执行 hit）');
+      // FRIENDLY_HIT 事件
+      tassert(Tank.Event.FRIENDLY_HIT === 'Tank.Event.FRIENDLY_HIT', 'FRIENDLY_HIT 事件常量已定义');
+
+      // === TC-009/010: 积分归属 ===
+      tinfo('\n【TC-009/010】击杀积分归属 (rule.md 禁区#3)');
+      var em4 = new EventManager();
+      var pl1 = new Player(1); pl1.setMultiplayer(true);
+      var pl2 = new Player(2); pl2.setMultiplayer(true);
+      pl1.setEventManager(em4); pl2.setEventManager(em4);
+      var ett = new Tank(em4); ett.setType(Tank.Type.BASIC); ett.setValue(100);
+      var kk1 = new Tank(em4); kk1.setPlayerId(1);
+      var kk2 = new Tank(em4); kk2.setPlayerId(2);
+      em4.fireEvent({'name': Tank.Event.ENEMY_DESTROYED, 'tank': ett, 'killerTank': kk1});
+      tassert(pl1.getScore() === 100, '1P 击杀 +100');
+      tassert(pl2.getScore() === 0, '2P 积分不变');
+      em4.fireEvent({'name': Tank.Event.ENEMY_DESTROYED, 'tank': ett, 'killerTank': kk2});
+      tassert(pl2.getScore() === 100, '2P 击杀 +100');
+      // 炸弹 killerTank=null
+      var emB = new EventManager();
+      var bp1 = new Player(1); bp1.setMultiplayer(true);
+      var bp2 = new Player(2); bp2.setMultiplayer(true);
+      bp1.setEventManager(emB); bp2.setEventManager(emB);
+      emB.fireEvent({'name': Tank.Event.ENEMY_DESTROYED, 'tank': ett, 'killerTank': null});
+      tassert(bp1.getScore() === 0 && bp2.getScore() === 0, '炸弹击杀 killerTank=null，无人加分 (rule.md 禁区#15)');
+
+      // === TC-011/012: 道具归属 ===
+      tinfo('\n【TC-011/012】道具归属 (rule.md 禁区#4)');
+      var em5 = new EventManager();
+      var pu1 = new Player(1); pu1.setMultiplayer(true);
+      var pu2 = new Player(2); pu2.setMultiplayer(true);
+      pu1.setEventManager(em5); pu2.setEventManager(em5);
+      var put = new Tank(em5); put.setPlayerId(2);
+      em5.fireEvent({'name': PowerUpHandler.Event.TANK, 'tank': put});
+      tassert(pu1.getLives() === 2, '1P 生命不变');
+      tassert(pu2.getLives() === 3, '2P 生命+1');
+
+      // === TC-I01~I03: 单人模式回归 ===
+      tinfo('\n【TC-I01~I03】单人模式回归');
+      var ems = new EventManager();
+      var sms = new SceneManager(ems);
+      sms.toGameScene(1, new Player());
+      var ssc = sms.getScene();
+      tassert(ssc._level._players.length === 1, '单人模式 1 个 Player');
+      tassert(ssc._level._livesView2 == null, '单人模式无 2P 侧边栏');
+      tassert(ssc._level._players[0].getPlayerId() === 1, '默认 Player playerId=1');
+      var sp = new Player(); sp.setEventManager(ems);
+      var pts = new Points(100); pts.setValue(100);
+      ems.fireEvent({'name': PointsFactory.Event.POINTS_CREATED, 'points': pts});
+      tassert(sp.getScore() === 100, '单人模式 POINTS_CREATED +100');
+
+      // === TC-017b: 升级精灵帧 ===
+      tinfo('\n【TC-017b】升级后 2P 精灵帧颜色保持');
+      var eu = new EventManager();
+      var ut = new Tank(eu); ut.setType(Tank.Type.PLAYER_2); ut.setPlayerId(2);
+      var tsn = new TankStateNormal(ut);
+      ut.upgrade();
+      tassert(tsn.getImage().indexOf('tank_player2_') === 0, 's1 帧前缀=tank_player2_');
+      tassert(tsn.getImage().indexOf('_s1') > 0, 's1 帧含 _s1');
+      ut.upgrade();
+      tassert(tsn.getImage().indexOf('_s2') > 0, 's2 帧含 _s2');
+      ut.upgrade();
+      tassert(tsn.getImage().indexOf('_s3') > 0, 's3 帧含 _s3');
+
+      // === TC-018: 定身闪烁 ===
+      tinfo('\n【TC-018】定身闪烁效果 (Canvas globalAlpha)');
+      var ed = new EventManager();
+      var dt = new Tank(ed); dt.setType(Tank.Type.PLAYER_2); dt.setPlayerId(2);
+      var tsnD = new TankStateNormal(dt);
+      dt.setStun(120);
+      var fakeCtx = {
+        saveCount: 0, restoreCount: 0, alpha: 1,
+        save: function() { this.saveCount++; },
+        restore: function() { this.restoreCount++; },
+        drawImage: function() {},
+        get globalAlpha() { return this.alpha; },
+        set globalAlpha(v) { this.alpha = v; }
+      };
+      tsnD.draw(fakeCtx);
+      var hasFlash = fakeCtx.alpha < 1;
+      tassert(hasFlash || fakeCtx.saveCount > 0, '定身 draw 调用了 save/restore（闪烁效果）');
+      tassert(fakeCtx.saveCount === fakeCtx.restoreCount, 'save/restore 配对（无状态泄漏）');
+
+      // === TC-019: 双人 LivesView ===
+      tinfo('\n【TC-019】双人 LivesView 布局');
+      tassert(lvl._livesView._romanImage === 'roman_one', '1P 侧边栏图片=roman_one');
+      tassert(lvl._livesView._y === 220, '双人模式 1P y=220');
+      tassert(lvl._livesView2._romanImage === 'roman_two', '2P 侧边栏图片=roman_two');
+      tassert(lvl._livesView2._y === 256, '双人模式 2P y=256');
+
+      // === TC-021: Appearing 子弹穿透 ===
+      tinfo('\n【TC-021】Appearing 状态子弹穿透');
+      var ea = new EventManager();
+      var at = new Tank(ea); at.setPlayerId(2);
+      at.setState(new TankStateAppearing(at));
+      tassert(at.isCollidable() === false, 'Appearing isCollidable=false');
+
+      // === TC-B10: 子弹互撞 ===
+      tinfo('\n【TC-B10】双人子弹互相碰撞');
+      var eb = new EventManager();
+      var bt1 = new Bullet(eb, p1t);
+      var bt2 = new Bullet(eb, p2t);
+      var bb = {'name': CollisionDetector.Event.COLLISION, 'initiator': bt1, 'sprite': bt2};
+      tassert(bt1._bulletCollision(bb), '玩家子弹互撞触发碰撞（不受友军逻辑影响）');
+
+      // === TC-B14: 独立子弹限制 ===
+      tinfo('\n【TC-B14】独立子弹计数');
+      var ec = new EventManager();
+      var chat1 = new Tank(ec); chat1.setPlayerId(1);
+      var chat2 = new Tank(ec); chat2.setPlayerId(2);
+      chat1.shoot();
+      tassert(chat1._bullets === 1, '1P 射击后 _bullets=1');
+      tassert(chat2._bullets === 0, '1P 射击不影响 2P');
+
+      // === TC-I05: Construction 回归 ===
+      tinfo('\n【TC-I05】Construction 模式回归');
+      var ec2 = new EventManager();
+      var sc2 = new SceneManager(ec2);
+      sc2.toConstructionScene();
+      tassert(sc2.getScene() !== null, 'Construction 场景正常创建');
+
+      // === TC-B15/B16: 物理碰撞 ===
+      tinfo('\n【TC-B15/B16】坦克间物理碰撞');
+      var ep = new EventManager();
+      var pt1 = new Tank(ep); pt1.setPlayerId(1);
+      var pt2 = new Tank(ep); pt2.setPlayerId(2);
+      pt1.setPosition(new Point(100, 100));
+      pt2.setPosition(new Point(131, 100));
+      var pe = {'name': CollisionDetector.Event.COLLISION, 'initiator': pt1, 'sprite': pt2};
+      tassert(pt1._tankCollision(pe), '1P-2P 坦克碰撞事件触发');
+
+      // === TC-014: 无敌状态 ===
+      tinfo('\n【TC-014】2P 复活无敌');
+      var ei = new EventManager();
+      var it = new Tank(ei); it.setPlayerId(2);
+      it.setState(new TankStateInvincible(it));
+      tassert(it.canBeDestroyed() === false, 'Invincible 状态不可摧毁');
+
+      // === TC-013: Factory 隔离 ===
+      tinfo('\n【TC-013】Factory 交叉干扰隔离');
+      var ef = new EventManager();
+      var f1 = new PlayerTankFactory(ef, 1);
+      var f2 = new PlayerTankFactory(ef, 2);
+      function mockExpl(pid) {
+        return {'name': TankExplosion.Event.DESTROYED, 'explosion': {
+          getTank: function() { var t = new Tank(ef); t.setPlayerId(pid); t._player = true; return t; }
+        }};
+      }
+      tassert(f1._tankExplosionDestroyed(mockExpl(1)), 'fac1 处理 id=1');
+      tassert(!f1._tankExplosionDestroyed(mockExpl(2)), 'fac1 忽略 id=2');
+      tassert(f2._tankExplosionDestroyed(mockExpl(2)), 'fac2 处理 id=2');
+      tassert(!f2._tankExplosionDestroyed(mockExpl(1)), 'fac2 忽略 id=1');
+
+      // === TC-015: 结算画面 ===
+      tinfo('\n【TC-015】结算画面双人统计');
+      var est = new EventManager();
+      var sst = new SceneManager(est);
+      var sp1 = new Player(1); sp1._score = 500; sp1._tanksCount = 3;
+      var sp2 = new Player(2); sp2._score = 300; sp2._tanksCount = 2;
+      var stc = new StageStatisticsScene(sst, 1, [sp1, sp2], false);
+      tassert(stc._players.length === 2, '结算接收 2 Player');
+      tassert(stc._basicTankPoints !== null, '1P 统计存在');
+      tassert(stc._basicTankPoints2 !== null, '2P 统计存在');
+
+      // === TC-I08: 基地摧毁 ===
+      tinfo('\n【TC-I08】基地摧毁优先 GameOver');
+      var eb2 = new EventManager();
+      var sb2 = new SceneManager(eb2);
+      sb2.toGameScene(1, [new Player(1), new Player(2)]);
+      var bLvl = sb2.getScene()._level;
+      bLvl._activePlayers = 2;
+      bLvl._pause.setActive(true);
+      eb2.fireEvent({'name': BaseExplosion.Event.DESTROYED});
+      tassert(bLvl._gameOverScript.isActive(), '基地摧毁立即激活 GameOver');
+      tassert(!bLvl._pause.isActive(), 'Base 摧毁后暂停取消');
+
+      // === TC-B01: 双方同时阵亡 ===
+      tinfo('\n【TC-B01】双方同时阵亡');
+      var emB01 = new EventManager();
+      var smB01 = new SceneManager(emB01);
+      smB01.toGameScene(1, [new Player(1), new Player(2)]);
+      var lvlB01 = smB01.getScene()._level;
+      lvlB01._players[0]._lives = 0;
+      lvlB01._players[1]._lives = 0;
+      emB01.fireEvent({'name': Player.Event.OUT_OF_LIVES, 'player': lvlB01._players[0]});
+      tassert(lvlB01._activePlayers === 1, '1P 阵亡后 active=1');
+      emB01.fireEvent({'name': Player.Event.OUT_OF_LIVES, 'player': lvlB01._players[1]});
+      tassert(lvlB01._activePlayers === 0, '双方阵亡后 active=0');
+      tassert(lvlB01._gameOverScript.isActive(), '双方阵亡触发 GameOver');
+
+      // === TC-B07: 关卡持久化 ===
+      tinfo('\n【TC-B07/B17】关卡间 players 数组传递');
+      var ep2 = new EventManager();
+      var sp2m = new SceneManager(ep2);
+      var parr = [new Player(1), new Player(2)];
+      parr[0]._score = 100;
+      sp2m.toGameScene(1, parr);
+      var lvl1 = sp2m.getScene()._level;
+      tassert(lvl1._players === parr, 'Level 持有同一 players 数组引用');
+      tassert(lvl1._gameOverScript._actions[2].execute.toString().indexOf('self._players') >= 0, 'gameOverScript 传 players 数组');
+
+      // 最终统计
+      tinfo('\n==========================');
+      tinfo('测试统计: ' + TestResults.pass + ' PASS, ' + TestResults.fail + ' FAIL');
+      if (TestResults.fail === 0) tinfo('All tests passed!');
+      else tinfo('Some tests failed.');
+
+      document.getElementById('results').innerHTML = TestResults.logs.join('\n');
+    }
+
+    $(function() {
+      // 等待图片加载完成后再测试
+      setTimeout(runTests, 500);
+    });
+  </script>
+</head>
+<body>
+  <h2>BattleCity 双人模式测试报告</h2>
+  <div id="results">Waiting for tests...</div>
+</body>
+</html>

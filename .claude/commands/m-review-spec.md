@@ -238,7 +238,7 @@ function methodName(param: Type): ReturnType
 
 ## 项目适配
 
-### SA 项目（Unity C#）
+### SA 项目（Canvas JavaScript）
 
 Spec 文档位置：`doc/spec/`（相对于项目根目录）
 

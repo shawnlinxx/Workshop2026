@@ -217,7 +217,7 @@ requires_version: "v1.0"
 - **问题分级**：ERROR（必须修复）、WARNING（建议修复）、INFO（可选改进）
 - **优先级排序**：ERROR → WARNING → INFO
 - **报告可操作**：每个问题都提供具体的修改建议
-- **适配多项目**：检查逻辑应适配 MGame/SA/Ngame 不同项目的文档规范
+- **适配多项目**：检查逻辑应适配 BattleCity/SA/Ngame 不同项目的文档规范
 - **性能考虑**：对于大型文档，设置合理的读取和检查超时时间
 
 ---
@@ -237,17 +237,17 @@ requires_version: "v1.0"
 
 ## 项目适配
 
-### MGame 项目（Unity MMORPG）
+### BattleCity 项目（Canvas MMORPG）
 
 特殊关注：
 - 策划文档中的 7 大系统层影响分析是否完整
-- Luban 配置表 schema 变更说明是否清晰
-- Protobuf 协议变更与服务端同步说明
+- Stages.js 配置表 schema 变更说明是否清晰
+- EventManager 协议变更与服务端同步说明
 
-### SA 项目（Unity 暗黑类ARPG）
+### SA 项目（Canvas 暗黑类ARPG）
 
 特殊关注：
-- PureMVC 相关的 Manager/UI 模块影响分析
+- Sprite/Factory 相关的核心框架层影响分析
 - 战斗系统相关的流程描述是否完整
 - FlatBuffers 配置表变更说明
 

@@ -128,12 +128,12 @@ requires_version: "v1.0"
    **Front Matter**：
    - 继承 proposal.md 中的 `spec_path` 字段
 
-   ### MGame 特化
-   - Manager 层设计：继承 ManagerTemplate<T>，InitManager 注册
-   - PureMVC UI 设计：Facade/Proxy/Mediator/Command 结构
-   - 配置表设计：Excel 字段定义，引用关系
-   - 战斗系统：定点运算（万分比），BattleUnit/Buff/Skill 扩展
-   - 协议设计：Proto 消息 + Router 注册
+   ### BattleCity 特化
+   - Sprite 继承设计：subclass() 原型继承体系
+   - Factory 模式：BulletFactory/EnemyFactory/PowerUpFactory
+   - EventManager 事件设计：发布/订阅、事件类型定义
+   - 数据定义设计：Stages.js 关卡数据格式
+   - Canvas 渲染设计：绘制层次、context 管理
 
 6. **写入文件**
 
@@ -215,7 +215,7 @@ requires_version: "v1.0"
 包含内容：
 - 设计概述与关键决策
 - 系统架构与模块关系
-- 详细设计（Manager/UI/配置表/战斗/协议）
+- 详细设计（Sprite/Factory/EventManager/Canvas）
 - 数据结构与接口定义
 - 性能考量与平台兼容性
 

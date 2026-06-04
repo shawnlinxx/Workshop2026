@@ -9,7 +9,8 @@
       "Bash(grep *)",
       "Bash(ls *)",
       "Bash(wc *)",
-      "Bash(bash .claude/hooks/*)"
+      "Bash(bash .claude/hooks/*)",
+      "Bash(powershell .claude/hooks/*)"
     ],
     "deny": [
       "Bash(rm -rf *)",

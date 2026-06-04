@@ -99,12 +99,12 @@ requires_version: "v1.0"
 
      | 功能大类 | 识别关键词 | 子模板路径 |
      |---------|-----------|-----------|
-     | 战斗技能类 | 技能、buff、控制、伤害、治疗、仇恨、PVP、跪地、状态效果、属性、怪物AI | `./.claude/docs/input/template/test-cases-sub/01-战斗技能类.md` |
-     | 关卡副本类 | 副本、地宫、深渊、HCE、阵营战、据点、关卡、世界地图、分线、迷雾 | `./.claude/docs/input/template/test-cases-sub/02-关卡副本类.md` |
-     | 经济交易类 | 交易行、黑市、面对面交易、采集、制造、保险、掉落、拾取、虹吸 | `./.claude/docs/input/template/test-cases-sub/03-经济交易类.md` |
-     | 角色成长类 | 背包、装备、天赋罗盘、重铸、附魔、铭刻、分解、专精、生涯 | `./.claude/docs/input/template/test-cases-sub/04-角色成长类.md` |
-     | 社交系统类 | 组队、公会、好友、任务、活动、排行榜、招募、仇人 | `./.claude/docs/input/template/test-cases-sub/05-社交系统类.md` |
-     | UI基础类 | 登录、创角、Launcher、新手引导、聊天、HUD、系统设置、登出、邮箱、VIP、头像 | `./.claude/docs/input/template/test-cases-sub/06-UI基础类.md` |
+          | 精灵实体类 | Sprite、Tank、Bullet、Wall、碰撞、Factory、destroy、生命周期、事件订阅 | `./.claude/docs/input/template/test-cases-sub/01-精灵实体类.md` |
+     | AI控制类 | AI、状态机、Controller、冰冻、输入、方向、射击、复活 | `./.claude/docs/input/template/test-cases-sub/02-AI控制类.md` |
+     | 场景流程类 | 场景、关卡、Level、刷新、GameOver、暂停、幕帘 | `./.claude/docs/input/template/test-cases-sub/03-场景流程类.md` |
+     | 渲染音效类 | Canvas、drawImage、音效、动画、图片加载、浏览器兼容 | `./.claude/docs/input/template/test-cases-sub/04-渲染音效类.md` |
+     | 关卡地图类 | Stages、地图、网格、编辑器、关卡数据、道具位置 | `./.claude/docs/input/template/test-cases-sub/05-关卡地图类.md` |
+     | 碰撞物理类 | 碰撞、子弹、边界、穿透、道具收集、基地 | `./.claude/docs/input/template/test-cases-sub/06-碰撞物理类.md` |
 
      - 若功能横跨多个大类，读取所有相关子模板
      - 若无法判断大类，默认不读取子模板，仅使用通用模板
@@ -145,7 +145,7 @@ requires_version: "v1.0"
    - 涉及的具体文件路径
    - 依赖的前置任务编号（如有）
 
-    任务排列按依赖顺序，配置表任务在最前面。
+    任务排列按依赖顺序，数据定义任务在最前面。
 
     **任务审核状态三行说明**：
     
@@ -199,10 +199,10 @@ requires_version: "v1.0"
     - [ ] 与现有代码框架一致
     - [ ] 依赖关系清晰无循环
     - [ ] 所有任务指定了具体文件路径
-    - [ ] 配置表任务在代码任务之前
+    - [ ] 数据定义任务在代码任务之前
     - [ ] **客户端/服务端任务分开标注负责方**
-    - [ ] **UIPanel 生命周期方法完整（OnInit/OnOpen/OnClose/OnDestroy）**
-    - [ ] **Proto 变更已与服务端确认同步（如涉及）**
+    - [ ] **Sprite 生命周期完整（destroy/destroyHook 配对）**
+    - [ ] **EventManager 订阅/解绑配对**
     - [ ] 工作量评估合理
 
     #### 发现的问题
@@ -266,7 +266,7 @@ requires_version: "v1.0"
 
 任务统计：
 - 总任务数：N 个
-- 配置表相关：X 个
+- 数据定义相关：X 个
 - 代码实现：Y 个
 - 集成测试：Z 个
 
@@ -293,7 +293,7 @@ requires_version: "v1.0"
 - **同时生成 tasks.md 和 test-cases.md，不生成其他文档**
 - 任务粒度要适中：既不要太粗（一个任务包含多个功能），也不要太细（每行代码一个任务）
 - 任务描述要具体到文件路径和方法名，方便执行时定位
-- 配置表任务和代码任务要分开列出
+- 数据定义任务和代码任务要分开列出
 - 标注任务间的依赖关系，避免执行时出现阻塞
 - **Feedback Loop**：生成文档后自动执行文档质量自评估 — 按 /m-feedback 维度二的 tasks+test-cases 检查项评分（任务粒度、路径标注、依赖关系、用例覆盖），结果追加到 `production/ai-metrics/scorecard.md`
 - **返工场景**：如果已存在 tasks.md 或 test-cases.md 且对应审核点标记为 `❌ 需重做`，读取末尾审核意见，根据反馈修改后覆盖重写文档。保留原审核记录，在下方追加新一轮审核模板。待审核清单状态标记为 `🔄 返工中`

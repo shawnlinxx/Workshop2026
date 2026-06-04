@@ -38,14 +38,14 @@ requires_version: "v1.0"
 
 ## 检查维度
 
-### Unity C# 检查项
+### Canvas JavaScript 检查项
 
 | 类别 | 检查项 | 严重级别 |
 |------|--------|---------|
 | **异步判空** | await后返回值、UniTask回调参数、网络请求回调、YooAsset资源加载回调 | HIGH |
-| **Unity生命周期** | OnDestroy中未清理订阅、协程/UniTask未取消、事件未解绑 | HIGH |
+| **Canvas生命周期** | OnDestroy中未清理订阅、协程/UniTask未取消、事件未解绑 | HIGH |
 | **节点有效性** | GameObject/Component判空、destroyed检查、空引用访问 | HIGH |
-| **内存泄漏** | 未解绑的事件、未释放的资源引用、静态字段持有MonoBehaviour | HIGH |
+| **内存泄漏** | 未解绑的EventManager订阅、全局变量持有已销毁Sprite、闭包持有大对象 | HIGH |
 | **配置表查询** | 循环内查询Table配置表（应提前缓存） | MEDIUM |
 | **重复代码** | 相似逻辑可提取公共方法 | MEDIUM |
 | **命名规范** | 不符合项目命名约定 | LOW |
@@ -95,18 +95,18 @@ requires_version: "v1.0"
    - 查找回调函数参数，检查是否有空值检查
    - 特别关注：网络请求、资源加载、数据库查询
 
-   **Unity生命周期检查**：
+   **Canvas生命周期检查**：
    - 检查 `OnEnable` 中的订阅是否在 `OnDisable`/`OnDestroy` 中取消
    - 检查 `StartCoroutine` 是否在适当位置 `StopCoroutine`
    - 检查 UniTask 是否使用了 `CancellationToken`
 
    **节点有效性检查**：
-   - 查找 `GetComponent`、`transform`、`gameObject` 访问
+   - 查找 update/draw 循环内 new 对象、重复 drawImage 调用
    - 检查是否有 `null` 检查或 `?` 可空访问
 
    **内存泄漏检查**：
    - 查找 `+=` 事件订阅，确认有配对的 `-=`
-   - 检查静态字段是否持有 `MonoBehaviour` 或 `GameObject`
+   - 检查全局变量是否持有已销毁的 Sprite 引用
    - 查找 `Action`、`Func`、`delegate` 订阅
 
    **配置表查询检查**：

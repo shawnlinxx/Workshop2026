@@ -1,80 +1,73 @@
-# 上下文交接 — 临时（可删除）
+# 上下文交接 — BattleCity 项目适配
 
-> 生成时间：2026-05-20
-> 上一个会话：在 /Users/shawnlin/Downloads/小闪/commands/ 中研读 18 个命令文件，然后创建了完整的工程骨架
+> 生成时间：2026-06-01
+> 上一个会话：将 OpenSpec 工作流从通用 MGame 模板全面适配到 BattleCity 项目
 
 ---
 
 ## 我们做了什么
 
-1. **评审了 18 个 `/m-*` command 文件**（OpenSpec 工作流系统）
-   - 整体评分 8/10，最大问题：Step 0 路径验证在所有文件中逐字重复，rule.md 读取逻辑也重复
-   - 还发现 m-feedback.md 中 scorecard/ai-lessons 路径与其他命令冲突（已修复）
+1. **全面适配 OpenSpec 到 BattleCity 项目**
+   - schema.yaml：所有占位符已填充（JavaScript/Canvas/无服务端/7层BattleCity架构）
+   - CLAUDE.md：编码规范、架构、专家文档全部替换
+   - 模板文件（6个）：系统层、检查项、数据结构全部替换
+   - 测试子模板：删除旧的6个（战斗技能/关卡副本/经济交易/角色成长/社交/UI基础），创建新的6个（精灵实体/AI控制/场景流程/渲染音效/关卡地图/碰撞物理）
+   - 命令文件（20个）：全部适配 BattleCity 上下文
+   - Agent 定义（2个）：evaluator/executor 检查项替换
+   - Hooks：新增 PowerShell 版 checkpoint-lock.ps1（Windows NTFS 兼容）
+   - Skills：PSD/Prefab 技能标记 N/A
 
-2. **创建了完整的工程骨架**（项目根 = `/Users/shawnlin/sw/Workshop/`）：
-   - `.claude/commands/` — 18 个命令文件
-   - `.claude/hooks/checkpoint-lock.sh` — 文件锁脚本
-   - `.claude/rules/ai-lessons.md` — AI 经验积累（初始为空）
-   - `doc/.claude/docs/workflow/WORKFLOW-RULES.md` — 工作流规则
-   - `doc/.claude/docs/input/template/` — 7 个模板 + 6 个测试子模板
-   - `doc/.claude/skills/m-psd-to-prefab/` — SKILL.md + 4 个空脚本占位
-   - `doc/.opencode/` — 路径验证标志目录
-   - `doc/spec/` — spec 目录骨架（8 个功能模块 + 19-技术文档 + 20-QA）
-   - `production/ai-metrics/scorecard.md`
-   - `CLAUDE.md`
+2. **创建 3 个专家知识文档**
+   - `.claude/docs/experts/sprite-collision-expert.md` — Sprite 继承体系、碰撞检测、Factory 模式
+   - `.claude/docs/experts/ai-state-expert.md` — 状态机、AI 控制器、冰冻道具
+   - `.claude/docs/experts/scene-flow-expert.md` — 场景管理、关卡编排、Stages.js 格式
 
-3. **修复了 m-feedback.md** 的路径冲突：
-   - `doc/spec/00-工作流/scorecard.md` → `production/ai-metrics/scorecard.md`
-   - `doc/spec/00-工作流/ai-lessons.md` → `.claude/rules/ai-lessons.md`
+---
+
+## 项目技术栈
+
+- 语言：JavaScript (ES5)
+- 渲染：HTML5 Canvas 2D
+- UI：jQuery 1.7.2
+- 测试：Jasmine 1.2.0
+- 无服务端、无协议、无配置表工具
+- 源代码：`BattleCity-master/`
+
+---
+
+## 当前目录结构
+
+```
+d:\AIArttest\Workshop2026\Workshop2026\
+├── .claude/
+│   ├── commands/       (20 个 m-*.md)
+│   ├── agents/         (evaluator.md, executor.md)
+│   ├── docs/
+│   │   ├── experts/    (3 个专家文档)
+│   │   ├── input/template/  (6 个模板 + 6 个子模板)
+│   │   └── workflow/
+│   ├── hooks/          (checkpoint-lock.sh/.ps1, session-start.sh, validate-commit.sh)
+│   ├── rules/ai-lessons.md
+│   ├── skills/m-psd-to-prefab/ (N/A)
+│   ├── schema.yaml
+│   └── settings.json
+├── BattleCity-master/  (游戏源代码)
+├── doc/spec/           (策划文档)
+├── production/ai-metrics/scorecard.md
+└── CLAUDE.md
+```
 
 ---
 
 ## 下一步可以做的事
 
 ### 优先级高
-- **解决重复冗余问题**（之前提到的最大问题）：
-  - 方案：把 Step 0 路径验证提取到 `WORKFLOW-RULES.md`，所有命令改为"读取 WORKFLOW-RULES.md"而非内嵌重复文字
-  - 影响文件：全部 18 个 `.claude/commands/m-*.md`
-  - 同样可以抽取 rule.md 定位逻辑
+- 运行 `/m-explore` 探索 BattleCity 代码库，验证专家文档中的类名/方法名是否准确
+- 运行 `/m-propose` 端到端测试，确认工作流正常运作
 
 ### 优先级中
-- 补充 `CLAUDE.md` 中的"编码规范"和"MGame 7层架构"章节（需要用户提供实际代码结构）
-- 补充 `doc/spec/19-技术文档/客户端/` 下的技术文档（`m-design` 会读取这里）
-- 实现 PSD/Prefab 转换脚本（`doc/.claude/skills/m-psd-to-prefab/scripts/`）
+- 补充 `doc/spec/` 下的功能模块目录结构（适配 BattleCity 的模块划分）
+- 为常见功能创建示例 rule.md
 
 ### 优先级低
-- 给 `doc/spec/` 下各功能模块添加示例 `rule.md`
-- 补充 `doc/spec/02-战斗技能系统/`、`03-物品装备系统/` 等的内部结构
-
----
-
-## 当前目录结构（完整）
-
-```
-/Users/shawnlin/sw/Workshop/
-├── .claude/
-│   ├── commands/   (18 个 m-*.md)
-│   ├── hooks/checkpoint-lock.sh
-│   └── rules/ai-lessons.md
-├── doc/
-│   ├── .claude/
-│   │   ├── CLAUDE.md
-│   │   ├── docs/workflow/WORKFLOW-RULES.md
-│   │   ├── docs/input/template/  (7 个模板 + 6 个子模板)
-│   │   └── skills/m-psd-to-prefab/
-│   ├── .opencode/.gitkeep
-│   └── spec/
-│       ├── 待审核清单.md
-│       ├── 00-工作流/
-│       ├── 02-战斗技能系统/
-│       ├── 03-物品装备系统/
-│       ├── 06-大道赐福/
-│       ├── 07-社交系统/
-│       ├── 08-地图场景系统/
-│       ├── 09-玩法系统/
-│       ├── 19-技术文档/服务端/03-通用设计坑点/
-│       ├── 19-技术文档/客户端/
-│       └── 20-QA/bug分析/
-├── production/ai-metrics/scorecard.md
-└── CLAUDE.md
-```
+- 删除 `.claude/skills/m-psd-to-prefab/scripts/` 下的空脚本（Unity 专用，不再需要）
