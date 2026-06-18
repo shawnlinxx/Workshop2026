@@ -93,8 +93,6 @@ production/         — AI 质量指标
 
 ### 专家知识库
 
-执行 `/m-*` 命令时，根据涉及模块读取对应专家文档：
-
-- 战斗/技能/Buff → `.claude/docs/experts/battle-expert.md`
-- 网络/协议/同步 → `.claude/docs/experts/network-expert.md`
-- UI/界面/交互 → `.claude/docs/experts/ui-expert.md`
+> 本段由 `/m-init` Step 6 从 `schema.yaml → knowledge_base` 自动生成与维护（GENERATED）。
+> 运行 `/m-init` 后，此处出现「关键词 → 专家文档」渐进式披露路由表；
+> 项目特有注意事项请写入各专家文档（`.claude/docs/experts/`）的「手工补充」节。
