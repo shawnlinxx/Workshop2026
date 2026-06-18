@@ -81,9 +81,10 @@ requires_version: "v1.0"
 
 ---
 
-## Step 3：写入配置（按 init_mapping 自动填充）
+## Step 3：写入配置（init_mapping 替换 + CLAUDE.md 渲染）
 
-根据 schema.yaml 的 `init_mapping` 段，将用户回答写入对应文件。
+根据 schema.yaml 的 `init_mapping` 段，将用户回答写入对应文件（命令前缀重命名、07/08 模板表替换）。
+根 **CLAUDE.md 不再走 init_mapping**——它在 3.1 从模板 + schema 整体渲染。
 
 **写入规则**：
 1. 读取 init_mapping 中每条规则
@@ -107,12 +108,33 @@ for f in .claude/commands/<新前缀>-*.md; do
   # 或 sed -i "s|/m-|/<新前缀>-|g" "$f"  # Windows Git Bash
 done
 
-# 3. 替换 CLAUDE.md 中的命令列表
+# 3. CLAUDE.md 命令列表由 Step 3.1 渲染自动更新（{{prefix}} 替换，无需单独 sed）
 # 4. 替换 hooks 中的提示文本
 # 5. 更新 schema.yaml 自身的 prefix 值
 ```
 
 自动检测平台：`${OSTYPE:-}` 包含 msys/mingw → 用 `sed -i`，否则用 `sed -i ''`。
+
+### 3.1 生成根 CLAUDE.md（从模板渲染 · 替代旧占位符填充）
+
+> CLAUDE.md 是**生成产物**，不再手维护占位符。单一真相源 = `schema.yaml` + 模板 `00-CLAUDE.md`。
+> schema 变了，重跑 init 即重渲染；不要手改根 CLAUDE.md（改就改模板或 schema）。
+
+```
+□ 读取 documents.claude_md.template（00-CLAUDE.md）
+□ 用 schema 值替换模板里的 {{token}}：
+  · 标量：{{project.name}} {{prefix}} {{ai_annotation}}
+         {{tech_stack.client_language}} {{tech_stack.engine}} {{tech_stack.server_language}}
+         {{tech_stack.protocol}} {{tech_stack.config_tool}} {{tech_stack.ui_framework}}
+         {{naming.config_table_prefix}} {{naming.proto_message}}
+  · {{layer_count}} = layers 数量
+  · {{layers_table}} = 由 layers 渲染的 markdown 表（层级 | 名称 | 职责 | 代表性类/接口）
+□ 整个正文包裹 <!-- BEGIN GENERATED: gen=claude_md schema_hash=<8字符> --> … <!-- END GENERATED -->
+□ 写入根 CLAUDE.md（幂等规则同 6.4：标记块内重渲染；无标记既有文件 → 拒绝覆盖）
+```
+
+> 专家知识库段是稳定散文（指向 experts/index.md），不随 schema.experts 动态变化——
+> 完整路由表在 Step 6.5 生成到 experts/index.md。
 
 ---
 
@@ -222,14 +244,11 @@ Hooks 无执行权限 → `chmod +x` 自动修复。
 □ 更新每份生成区顶部的漂移哨兵：last_scanned=<N files>, <date>
 ```
 
-### 6.5 回写路由（两处同源，构造上不漂移）
+### 6.5 生成路由首跳表（experts/index.md）
 
 ```
-□ 用 entries（默认取 experts.keywords）生成 experts/index.md 路由全表
-□ 用同源数据重写 CLAUDE.md 的「### 专家知识库」section：
-  · 精简路由表（关键词→专家文件）
-  · 强制指令：「执行 /m-design、/m-apply 前，必读 architecture.md + patterns.md」
-  · 仅替换该 section 内容，CLAUDE.md 其余部分不动
+□ 用 entries（默认取 experts.keywords）生成 experts/index.md 的「关键词→专家」全表
+□ CLAUDE.md 的专家知识库段是稳定散文（Step 3.1 渲染时已指向 index.md），本步不再改 CLAUDE.md
 ```
 
 ### 6.6 校验
@@ -284,7 +303,7 @@ Hooks 无执行权限 → `chmod +x` 自动修复。
 - 技术栈: <engine> + <server> + <config_tool>
 
 ### 文件写入
-- CLAUDE.md: ✅ N 处已填充 / ⚠️ N 处保持占位
+- CLAUDE.md: ✅ 由 00-CLAUDE.md 模板 + schema 渲染生成（init_mapping 不再填）
 - 命令文件: ✅ N 个 (前缀: /<prefix>-*)
 - 模板文件: ✅ 系统影响分析 + 任务分类已适配
 - schema.yaml: ✅ 已回写
