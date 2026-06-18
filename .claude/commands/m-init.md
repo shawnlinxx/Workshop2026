@@ -129,8 +129,12 @@ done
          {{naming.config_table_prefix}} {{naming.proto_message}}
   · {{layer_count}} = layers 数量
   · {{layers_table}} = 由 layers 渲染的 markdown 表（层级 | 名称 | 职责 | 代表性类/接口）
-□ 整个正文包裹 <!-- BEGIN GENERATED: gen=claude_md schema_hash=<8字符> --> … <!-- END GENERATED -->
-□ 写入根 CLAUDE.md（幂等规则同 6.4：标记块内重渲染；无标记既有文件 → 拒绝覆盖）
+□ 把渲染结果作为「框架段」，包裹 <!-- BEGIN GENERATED: gen=claude_md schema_hash=<8字符> --> … <!-- END GENERATED -->
+□ 写入根 CLAUDE.md——**CLAUDE.md 特殊：永不破坏既有内容，按情况合并**：
+  · 不存在 → 新建，整文件 = 框架段
+  · 存在且含 `gen=claude_md` 段 → 只替换该段内容，段外既有内容原样保留
+  · 存在但无该段 → 在文件末尾追加框架段（既有内容全部保留），报告里提示「已注入框架段，原有 CLAUDE.md 内容保留」
+  （与 KB 专家文档不同：专家文档遇无标记既有文件会拒绝覆盖；CLAUDE.md 不拒绝，而是合并——尊重项目原有 CLAUDE.md）
 ```
 
 > 专家知识库段是稳定散文（指向 experts/index.md），不随 schema.experts 动态变化——
