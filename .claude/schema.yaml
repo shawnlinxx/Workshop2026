@@ -213,13 +213,14 @@ workflow:
     - { name: "apply", command: "m-apply", produces: "code_review", requires_gate: C, gate: D }
     - { name: "test", command: "m-test", produces: "test_report", requires_gates: [D, E], gate: null }
     - { name: "archive", command: "m-archive", produces: null, requires: "rule.dev_summary_filled", gate: null }
+    # 需求变更分支：任意阶段经 m-change 可回退到前置审核点（re-lock 下游 + 清审核结论），见 WORKFLOW-RULES 第十二节
 
   gates:
-    A: { reviewers: ["策划", "主程序"], unlocks: ["design"], check: "proposal.md 末尾含 ✅ 通过" }
-    B: { reviewers: ["策划", "制作人", "主程序"], unlocks: ["tasks", "test_cases"], check: "design.md 末尾含 ✅ 通过" }
-    C: { reviewers: ["客户端", "服务端", "策划"], unlocks: ["code_review"], check: "tasks.md 末尾含 ✅ 通过" }
-    D: { reviewers: ["功能负责程序"], unlocks: [], check: "code-review.md 末尾含 ✅ 通过" }
-    E: { reviewers: ["QA"], unlocks: [], check: "test-cases.md 末尾含 ✅ 通过" }
+    A: { reviewers: ["策划", "主程序"], unlocks: ["design"], check: "proposal.md 审核点A「审核结论（人工填写）」含 通过/pass" }
+    B: { reviewers: ["策划", "制作人", "主程序"], unlocks: ["tasks", "test_cases"], check: "design.md 审核点B「审核结论（人工填写）」含 通过/pass" }
+    C: { reviewers: ["客户端", "服务端", "策划"], unlocks: ["code_review"], check: "tasks.md 审核点C「审核结论」+ 顶部三行状态 含 通过/pass" }
+    D: { reviewers: ["功能负责程序"], unlocks: [], check: "code-review.md 审核点D「审核结论（人工填写）」含 通过/pass" }
+    E: { reviewers: ["QA"], unlocks: [], check: "test-cases.md 审核点E「审核结论（人工填写）」含 通过/pass" }
 
   parallel_reviews:
     - [C, E]
